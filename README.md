@@ -1,5 +1,9 @@
 # DSH Orchestrator
 
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://inematds.github.io/dsh-orchestrator/guia/**
+
 Ambiente local, reproduzível e autocontido para usar:
 
 - **DSH** como interface/harness principal;
