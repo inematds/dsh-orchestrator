@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>DSH Orchestrator — DSH, Codex e Claude no mesmo ambiente</title>
-<meta name="description" content="Orquestre DSH, Codex CLI, Claude Code, Git e GitHub CLI em sessões persistentes e isoladas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta content="Orquestre DSH, Codex CLI, Claude Code, Git e GitHub CLI em sessões persistentes e isoladas." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
@@ -90,139 +91,128 @@
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
 </style>
-</head>
-<body>
-
+<link href="https://inematds.github.io/dsh-orchestrator/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/dsh-orchestrator/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/dsh-orchestrator/guia/es/" hreflang="es" rel="alternate"/></head>
+<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">🧭</span> DSH Orchestrator</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#oque">O que é</a>
-    <a class="sec" href="#fluxo">Como funciona</a>
-    <a class="sec" href="#guia">Guia de uso</a>
-    <a class="sec" href="#exemplos">Exemplos</a>
-    <a class="sec" href="#roadmap">Roadmap</a>
-    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/dsh-orchestrator" target="_blank" rel="noopener">GitHub</a>
-  </div>
+<a class="brand" href="#top"><span class="emoji">🧭</span> DSH Orchestrator</a>
+<span class="sep">|</span>
+<span class="clubpro">
+<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<span class="sep">-</span>
+<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+</span>
+<div class="links">
+<a class="sec" href="#oque">O que é</a>
+<a class="sec" href="#fluxo">Como funciona</a>
+<a class="sec" href="#guia">Guia de uso</a>
+<a class="sec" href="#exemplos">Exemplos</a>
+<a class="sec" href="#roadmap">Roadmap</a>
+<button aria-label="Alternar tema" class="tgl" id="themeToggle" title="Alternar tema">🌙</button>
+<a class="btn" href="https://github.com/inematds/dsh-orchestrator" rel="noopener" target="_blank">GitHub</a>
+</div>
 </div></nav>
-
 <header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">Runtime local de agentes de código</span>
-      <h1>Um só lugar para <span class="amb">orquestrar</span> seus agentes</h1>
-      <p class="lead">Execute DSH, Codex CLI, Claude Code, Git e GitHub CLI no mesmo workspace, com sessões persistentes e worktrees isolados.</p>
-      <div class="cta">
-        <a class="btn" href="#guia">Começar o guia</a>
-        <a class="btn ghost" href="https://github.com/inematds/dsh-orchestrator" target="_blank" rel="noopener">Ver no GitHub</a>
-      </div>
-    </div>
-    <figure><img src="assets/hero.png" alt="Ambiente visual de orquestração de agentes de código"></figure>
-  </div>
+<div class="glow"></div>
+<div class="wrap">
+<div>
+<span class="chip">Runtime local de agentes de código</span>
+<h1>Um só lugar para <span class="amb">orquestrar</span> seus agentes</h1>
+<p class="lead">Execute DSH, Codex CLI, Claude Code, Git e GitHub CLI no mesmo workspace, com sessões persistentes e worktrees isolados.</p>
+<div class="cta">
+<a class="btn" href="#guia">Começar o guia</a>
+<a class="btn ghost" href="https://github.com/inematds/dsh-orchestrator" rel="noopener" target="_blank">Ver no GitHub</a>
+</div>
+</div>
+<figure><img alt="Ambiente visual de orquestração de agentes de código" src="assets/hero.png"/></figure>
+</div>
 </header>
-
 <section id="oque"><div class="wrap">
-  <span class="chip">O que é</span>
-  <h2>Seu harness vira um centro de operações</h2>
-  <p class="sub">Uma camada local e auditável que conecta o DSH a agentes interativos sem entregar o controle do Docker do host.</p>
-  <div class="grid g3">
-    <div class="card"><h3>🧠 Três agentes, um workspace</h3><p>DSH, Codex e Claude enxergam os mesmos projetos, Git e autenticações persistentes.</p></div>
-    <div class="card"><h3>🧵 Sessões persistentes</h3><p>Tmux mantém cada tarefa ativa mesmo quando o navegador fecha, com saída e entrada pelo painel.</p></div>
-    <div class="card"><h3>🌿 Paralelismo seguro</h3><p>Worktrees opcionais criam branches e diretórios isolados para reduzir colisões entre agentes.</p></div>
-  </div>
+<span class="chip">O que é</span>
+<h2>Seu harness vira um centro de operações</h2>
+<p class="sub">Uma camada local e auditável que conecta o DSH a agentes interativos sem entregar o controle do Docker do host.</p>
+<div class="grid g3">
+<div class="card"><h3>🧠 Três agentes, um workspace</h3><p>DSH, Codex e Claude enxergam os mesmos projetos, Git e autenticações persistentes.</p></div>
+<div class="card"><h3>🧵 Sessões persistentes</h3><p>Tmux mantém cada tarefa ativa mesmo quando o navegador fecha, com saída e entrada pelo painel.</p></div>
+<div class="card"><h3>🌿 Paralelismo seguro</h3><p>Worktrees opcionais criam branches e diretórios isolados para reduzir colisões entre agentes.</p></div>
+</div>
 </div></section>
-
 <section id="fluxo"><div class="wrap">
-  <span class="chip">Como funciona</span>
-  <h2>Do pedido à sessão em poucos passos</h2>
-  <p class="sub">O DSH chama ferramentas MCP; o orchestrator valida o projeto e abre o agente em uma sessão tmux acompanhável pela web ou CLI.</p>
-  <div class="flow">
-    <span>DSH ou painel</span><span class="arr">→</span>
-    <span>API autenticada</span><span class="arr">→</span>
-    <span>Worktree opcional</span><span class="arr">→</span>
-    <span>Tmux</span><span class="arr">→</span>
-    <span>Codex · Claude · Shell</span>
-  </div>
+<span class="chip">Como funciona</span>
+<h2>Do pedido à sessão em poucos passos</h2>
+<p class="sub">O DSH chama ferramentas MCP; o orchestrator valida o projeto e abre o agente em uma sessão tmux acompanhável pela web ou CLI.</p>
+<div class="flow">
+<span>DSH ou painel</span><span class="arr">→</span>
+<span>API autenticada</span><span class="arr">→</span>
+<span>Worktree opcional</span><span class="arr">→</span>
+<span>Tmux</span><span class="arr">→</span>
+<span>Codex · Claude · Shell</span>
+</div>
 </div></section>
-
 <section id="pre"><div class="wrap">
-  <span class="chip">Pré-requisitos</span>
-  <h2>O mínimo para começar</h2>
-  <p class="sub">O build baixa o DSH e as demais CLIs. Você só precisa do Docker e das contas que pretende usar.</p>
-  <div class="grid g3">
-    <div class="card"><h3>Docker + Compose</h3><p>Em Debian ou Ubuntu, use o instalador incluído.</p><pre><span class="k">./scripts/install-docker-debian.sh</span></pre></div>
-    <div class="card"><h3>Contas interativas</h3><p>OpenAI, Anthropic e GitHub são autenticados pelos fluxos oficiais.</p><pre><span class="k">./scripts/login.sh all</span></pre></div>
-    <div class="card"><h3>OpenRouter ou Ollama</h3><p>O DSH pode usar a nuvem ou um modelo local no host.</p><pre><span class="k">./scripts/configure-openrouter.sh</span></pre></div>
-  </div>
+<span class="chip">Pré-requisitos</span>
+<h2>O mínimo para começar</h2>
+<p class="sub">O build baixa o DSH e as demais CLIs. Você só precisa do Docker e das contas que pretende usar.</p>
+<div class="grid g3">
+<div class="card"><h3>Docker + Compose</h3><p>Em Debian ou Ubuntu, use o instalador incluído.</p><pre><span class="k">./scripts/install-docker-debian.sh</span></pre></div>
+<div class="card"><h3>Contas interativas</h3><p>OpenAI, Anthropic e GitHub são autenticados pelos fluxos oficiais.</p><pre><span class="k">./scripts/login.sh all</span></pre></div>
+<div class="card"><h3>OpenRouter ou Ollama</h3><p>O DSH pode usar a nuvem ou um modelo local no host.</p><pre><span class="k">./scripts/configure-openrouter.sh</span></pre></div>
+</div>
 </div></section>
-
 <section id="guia"><div class="wrap">
-  <span class="chip">Guia de uso · passo a passo</span>
-  <h2>Instale, autentique e orquestre</h2>
-  <p class="sub">Os comandos abaixo são os mesmos usados pelo projeto real.</p>
-
-  <div class="step"><div class="b">1</div><div>
-    <h3>Clone o projeto</h3><p>Baixe o runtime e entre na pasta.</p>
+<span class="chip">Guia de uso · passo a passo</span>
+<h2>Instale, autentique e orquestre</h2>
+<p class="sub">Os comandos abaixo são os mesmos usados pelo projeto real.</p>
+<div class="step"><div class="b">1</div><div>
+<h3>Clone o projeto</h3><p>Baixe o runtime e entre na pasta.</p>
 <pre><span class="k">git clone</span> <span class="s">git@github.com:inematds/dsh-orchestrator.git</span>
 <span class="k">cd</span> dsh-orchestrator</pre>
-  </div></div>
-  <div class="step"><div class="b">2</div><div>
-    <h3>Execute o bootstrap</h3><p>Ele gera o token, escolhe portas livres, constrói a imagem e inicia os serviços.</p>
+</div></div>
+<div class="step"><div class="b">2</div><div>
+<h3>Execute o bootstrap</h3><p>Ele gera o token, escolhe portas livres, constrói a imagem e inicia os serviços.</p>
 <pre><span class="k">./scripts/bootstrap.sh</span></pre>
-  </div></div>
-  <div class="step"><div class="b">3</div><div>
-    <h3>Faça os logins interativos</h3><p>As credenciais ficam fora da árvore de projetos, no diretório de dados do runtime.</p>
+</div></div>
+<div class="step"><div class="b">3</div><div>
+<h3>Faça os logins interativos</h3><p>As credenciais ficam fora da árvore de projetos, no diretório de dados do runtime.</p>
 <pre><span class="k">./scripts/login.sh codex</span>
 <span class="k">./scripts/login.sh claude</span>
 <span class="k">./scripts/login.sh github</span></pre>
-  </div></div>
-  <div class="step"><div class="b">4</div><div>
-    <h3>Abra uma sessão isolada</h3><p>Use o painel ou a CLI interna para iniciar um agente em worktree próprio.</p>
+</div></div>
+<div class="step"><div class="b">4</div><div>
+<h3>Abra uma sessão isolada</h3><p>Use o painel ou a CLI interna para iniciar um agente em worktree próprio.</p>
 <pre><span class="k">./scripts/shell.sh</span>
 <span class="k">orch start codex</span> --cwd /workspace/meu-repo \
   --name api --prompt <span class="s">"implemente os testes"</span> --worktree</pre>
-  </div></div>
-  <div class="step"><div class="b">5</div><div>
-    <h3>Acompanhe e converse</h3><p>Liste sessões, capture a saída ou envie uma nova orientação sem perder o processo.</p>
+</div></div>
+<div class="step"><div class="b">5</div><div>
+<h3>Acompanhe e converse</h3><p>Liste sessões, capture a saída ou envie uma nova orientação sem perder o processo.</p>
 <pre><span class="k">orch list</span>
 <span class="k">orch output</span> ID --lines 500
 <span class="k">orch send</span> ID <span class="s">"rode os testes e corrija as falhas"</span></pre>
-  </div></div>
+</div></div>
 </div></section>
-
 <section id="exemplos"><div class="wrap">
-  <span class="chip">Exemplos</span>
-  <h2>Fluxos que já estão prontos</h2>
-  <p class="sub">A mesma infraestrutura pode ser operada manualmente ou pelo DSH via MCP.</p>
-  <div class="grid g2">
-    <div class="card"><h3>🧭 DSH como coordenador</h3><p>O DSH lista sessões, delega uma implementação ao Codex e acompanha a saída pelas ferramentas MCP estruturadas.</p></div>
-    <div class="card"><h3>🔀 Dois agentes em paralelo</h3><p>Codex trabalha na API e Claude explora a documentação, cada um em branch e worktree próprios.</p></div>
-  </div>
+<span class="chip">Exemplos</span>
+<h2>Fluxos que já estão prontos</h2>
+<p class="sub">A mesma infraestrutura pode ser operada manualmente ou pelo DSH via MCP.</p>
+<div class="grid g2">
+<div class="card"><h3>🧭 DSH como coordenador</h3><p>O DSH lista sessões, delega uma implementação ao Codex e acompanha a saída pelas ferramentas MCP estruturadas.</p></div>
+<div class="card"><h3>🔀 Dois agentes em paralelo</h3><p>Codex trabalha na API e Claude explora a documentação, cada um em branch e worktree próprios.</p></div>
+</div>
 </div></section>
-
 <section id="roadmap"><div class="wrap">
-  <span class="chip">Roadmap</span>
-  <h2>Base pronta para crescer</h2>
-  <p class="sub">O núcleo já funciona; as próximas fases podem ampliar observabilidade e governança.</p>
-  <div class="phase"><div class="tag">AGORA</div><div class="d"><strong>Runtime multiagente local</strong><span>Painel, API, CLI, MCP, tmux, worktrees, autenticação persistente e backup.</span></div></div>
-  <div class="phase"><div class="tag">PRÓXIMO</div><div class="d"><strong>Políticas por projeto</strong><span>Perfis de permissão, limites de concorrência e seleção automática de agente.</span></div></div>
-  <div class="phase"><div class="tag">FUTURO</div><div class="d"><strong>Histórico e métricas</strong><span>Eventos estruturados, custos, tempos e retomada orientada pelo painel.</span></div></div>
+<span class="chip">Roadmap</span>
+<h2>Base pronta para crescer</h2>
+<p class="sub">O núcleo já funciona; as próximas fases podem ampliar observabilidade e governança.</p>
+<div class="phase"><div class="tag">AGORA</div><div class="d"><strong>Runtime multiagente local</strong><span>Painel, API, CLI, MCP, tmux, worktrees, autenticação persistente e backup.</span></div></div>
+<div class="phase"><div class="tag">PRÓXIMO</div><div class="d"><strong>Políticas por projeto</strong><span>Perfis de permissão, limites de concorrência e seleção automática de agente.</span></div></div>
+<div class="phase"><div class="tag">FUTURO</div><div class="d"><strong>Histórico e métricas</strong><span>Eventos estruturados, custos, tempos e retomada orientada pelo painel.</span></div></div>
 </div></section>
-
 <footer><div class="wrap">
-  <div class="pill">DSH</div><div class="pill">Codex CLI</div><div class="pill">Claude Code</div><div class="pill">Docker</div><div class="pill">tmux</div>
-  <p style="margin-top:18px">DSH Orchestrator · código aberto sob MIT ·
+<div class="pill">DSH</div><div class="pill">Codex CLI</div><div class="pill">Claude Code</div><div class="pill">Docker</div><div class="pill">tmux</div>
+<p style="margin-top:18px">DSH Orchestrator · código aberto sob MIT ·
     <a href="https://github.com/inematds/dsh-orchestrator">inematds/dsh-orchestrator</a> ·
     <a href="https://inema.club">INEMA.CLUB</a></p>
 </div></footer>
-
 <script>
   (function(){
     var KEY='dsh-orchestrator-theme';
