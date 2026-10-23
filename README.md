@@ -81,6 +81,10 @@ Também é possível criar e controlar sessões no painel web. O DSH vê as ferr
 - `mcp__orchestrator__send_to_session`
 - `mcp__orchestrator__stop_session`
 
+### Atualização de segurança (Node e certificados)
+
+Não recompile do zero para atualizar o Node ou a lista de certificados: o `build --pull` traz versões novas dos plugins `cordis` e o DSH deixa de subir. Use a camada de `docker/Dockerfile.seguranca`, que parte da imagem que funciona e troca só o Node e o `ca-certificates`. Antes, guarde a imagem atual com uma tag de reserva; depois, confira `./scripts/status.sh` e o painel web. Guia completo: <https://inematds.github.io/auditoria-seguranca/guia/>.
+
 ## Logins e chaves
 
 Codex e Claude usam o fluxo interativo oficial dos CLIs. Não é necessário criar `OPENAI_API_KEY` nem copiar credenciais do host. O GitHub usa `gh auth login`. Os três estados persistem em `RUNTIME_HOME_DIR`, fora da árvore de projetos.
